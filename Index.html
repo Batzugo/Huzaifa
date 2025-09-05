@@ -1,0 +1,180 @@
+<!DOCTYPE HTML>
+<html>
+<head>
+      <title> Huzaifa </title>
+	  
+	  
+	  <style>
+	       body{
+		   background-image: url("background.jpg");
+		   background-repeat: no-repeat;
+		   background-size: cover;
+		   background-position: center;
+		   height: 98.5vh;
+           margin: 0; 
+		   }
+		   
+		   .content {
+           text-align: center; 
+           color: yellow; 
+           font-size: 48px;
+           }
+		   
+		   input {
+              font-size: 20px;
+              padding: 12px;
+              border-radius: 25px;
+              border: 2px solid #ff66cc;
+              outline: none;
+              transition: 0.3s;
+              text-align: center;
+           }
+		   
+		   input:focus{
+             border-color: #ff1493;
+             box-shadow: 0 0 15px rgba(255, 20, 147, 0.6);
+		   }
+		   
+		   button{
+		         width: 120px;
+                 height: 120px;
+                 border-radius: 50%; /* makes it circular */
+                 border: none;
+                 color: white;
+                 font-size: 18px;
+                 font-weight: bold;
+                 cursor: pointer;
+                 background: linear-gradient(45deg, #ff4da6, #ff66cc, #ff99cc, #ff4da6);
+                 background-size: 300% 300%;  /* larger for smooth animation */
+                 animation: gradientMove 4s ease infinite;
+                 box-shadow: 0 0 20px rgba(255, 105, 180, 0.6);
+                 transition: transform 0.2s;
+		         }
+				 
+		    button:hover{
+			      transform: scale(1.1);
+                  box-shadow: 0 0 30px rgba(255, 20, 147, 0.8);
+			      }
+				  
+		    @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+            }
+			
+			h1 {
+            font-size: 48px;
+            color: yellow;
+            text-shadow: 0 0 15px #ff0, 0 0 25px #ffa500;
+            animation: glow 2s infinite alternate;
+            }
+
+            @keyframes glow {
+             from { text-shadow: 0 0 10px #ff0, 0 0 20px #ffa500; }
+             to { text-shadow: 0 0 25px #ff0, 0 0 40px #ffa500; }
+            }
+			
+			.glass {
+              background: rgba(255, 255, 255, 0.1);
+              border-radius: 20px;
+              backdrop-filter: blur(10px);
+              box-shadow: 0 0 25px rgba(255, 255, 255, 0.2);
+              }
+		   
+		   input:hover, button:hover {
+            box-shadow: 0 0 20px #ff00ff, 0 0 40px #ff00ff;
+            }
+		
+		   input {
+             border: 3px solid transparent;
+             border-radius: 25px;
+             background-image: linear-gradient(white, white),
+             linear-gradient(45deg, #ff4da6, #ff99cc, #66ccff);
+             background-origin: border-box;
+             background-clip: padding-box, border-box;
+             animation: borderShift 5s linear infinite;
+            }
+
+           @keyframes borderShift {
+            to { background-position: 200% center; }
+            }
+	  </style>
+</head>
+
+<body>
+
+     <div class="content" id="contentid">
+	 
+     <h1 id="headingtextid" class="glass"> <b><i>Enter Your Name:</b></i> </h1>
+	 
+     <input id="textid" type="text" placeholder="Enter Your Name!"> 
+	 <br>
+	 <br>
+	 
+	 <button id="buttonid" type="submit" onclick="buttonfunction(event)"> Submit! </button>
+	 
+	 <br>
+	 <br>
+	 <p> <b>Made by:</b> Muqit and Bilal </p>
+	 <p> Thanks For Visiting Bro </p>
+	 
+	 </div>
+	 
+     <script>
+	 
+
+		
+		function checkanswer() {
+		
+		event.preventDefault(event);
+		
+		const textvalue = document.getElementById("textid").value.toLowerCase();
+		const headingtext = document.getElementById("headingtextid");
+		const textbox = document.getElementById("textid");
+		const buttonid = document.getElementById("buttonid");
+		const contentDiv = document.getElementById("contentid");
+		
+
+       if (textbox.value === "o2" || textbox.value === "oxygen" || textbox.value === "O2" ||  textbox.value === "Oxygen" || textbox.value === "OXYGEN") {
+      
+       if (!document.getElementById("answerImage")) {
+         const img = document.createElement("img");
+         img.id = "answerImage";
+         img.src = "certificate.jpg";
+         img.alt = "Correct Answer!";
+         img.style.width = "500px";
+         img.style.marginTop = "20px";
+         contentDiv.appendChild(img);
+       }
+       } else {
+          alert("❌ Try again");
+       }
+		}
+			
+		function buttonfunction(event) {
+		
+		const textvalue = document.getElementById("textid").value.toLowerCase();
+		const headingtext = document.getElementById("headingtextid");
+		const textbox = document.getElementById("textid");
+		const buttonid = document.getElementById("buttonid");
+		
+        event.preventDefault();
+		
+	    if (textvalue==="huzaifa") {
+		
+		alert("Website Has Been Accessed By Huzaifa!");
+		textbox.value = "";
+        headingtext.innerHTML = "Which gas is essential for breathing?";
+		textbox.placeholder = "Answer The Question!";
+		buttonid.onclick = (event) => checkanswer(event);
+		
+		} else {
+		alert("Access Denied!")
+		}
+		
+		}	
+	 </script>
+
+</body>
+
+</html>
